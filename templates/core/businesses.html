@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="store" class="text-amber-500"></i> Local Businesses</h2>
+    <button class="bg-amber-500 text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm hover:bg-amber-600 transition">Add Listing</button>
+</div>
+<div class="grid sm:grid-cols-2 gap-4">
+    <!-- Dummy Business -->
+    <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm flex flex-col items-center text-center hover:shadow-md transition">
+        <div class="w-16 h-16 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center mb-3">
+            <i data-lucide="coffee" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-bold text-slate-900">Brew & Bites Cafe</h3>
+        <p class="text-xs font-bold text-primary mb-2">Cafe & Bakery</p>
+        <p class="text-[11px] text-slate-500 mb-4 px-2">Best coffee in the neighborhood. Show this app for 10% off!</p>
+        <button class="w-full bg-slate-50 text-slate-700 py-2 rounded-xl text-sm font-bold hover:bg-slate-100 transition mt-auto">View Details</button>
+    </div>
+</div>
+{% endblock %}

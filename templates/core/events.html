@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="calendar" class="text-blue-500"></i> Events</h2>
+    <button class="bg-blue-500 text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm hover:bg-blue-600 transition">Create</button>
+</div>
+<div class="space-y-6">
+    <!-- Dummy Event -->
+    <div class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm transition hover:shadow-md">
+        <div class="h-32 bg-gradient-to-r from-blue-400 to-indigo-500 flex items-center justify-center text-white relative">
+            <div class="absolute top-4 left-4 bg-white/20 backdrop-blur-md rounded-xl p-2 text-center border border-white/30">
+                <p class="text-xs font-bold uppercase">Oct</p>
+                <p class="text-xl font-extrabold leading-none">24</p>
+            </div>
+            <i data-lucide="party-popper" class="w-16 h-16 opacity-50"></i>
+        </div>
+        <div class="p-5">
+            <h3 class="font-extrabold text-lg text-slate-900 mb-1">Ganesh Utsav Meeting</h3>
+            <p class="text-sm text-slate-500 mb-4 flex items-center gap-1.5 font-medium"><i data-lucide="map-pin" class="w-4 h-4"></i> Skyline Towers Clubhouse</p>
+            <div class="flex items-center justify-between">
+                <div class="flex -space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 border-2 border-white flex items-center justify-center text-xs font-bold text-blue-600 z-30">R</div>
+                    <div class="w-8 h-8 rounded-full bg-green-100 border-2 border-white flex items-center justify-center text-xs font-bold text-green-600 z-20">A</div>
+                    <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-xs font-bold text-slate-600 z-10">+12</div>
+                </div>
+                <button class="bg-slate-100 text-slate-700 font-bold text-sm px-4 py-2 rounded-full hover:bg-slate-200">Join Event</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

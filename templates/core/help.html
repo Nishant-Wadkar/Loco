@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="shield-check" class="text-green-500"></i> Verified Help</h2>
+    <button class="bg-white text-slate-900 border border-slate-200 px-4 py-2 rounded-full text-sm font-bold shadow-sm">Add Pro</button>
+</div>
+<div class="flex gap-2 mb-6 overflow-x-auto hide-scrollbar pb-2">
+    <button class="bg-slate-900 text-white px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap">All</button>
+    <button class="bg-white border border-slate-200 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap">Maid</button>
+    <button class="bg-white border border-slate-200 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap">Plumber</button>
+    <button class="bg-white border border-slate-200 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap">Electrician</button>
+    <button class="bg-white border border-slate-200 text-slate-700 px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap">Tutor</button>
+</div>
+<div class="grid sm:grid-cols-2 gap-4">
+    {% for help in helps %}
+    <div class="bg-white p-4 rounded-3xl border border-slate-100 shadow-sm text-center">
+        <div class="w-16 h-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="tool" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-bold text-slate-900">{{ help.name }}</h3>
+        <p class="text-xs font-medium text-primary mb-2">{{ help.category }}</p>
+        <div class="flex items-center justify-center gap-1 text-yellow-400 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <span class="text-slate-700 text-xs font-bold">{{ help.rating }}.0</span>
+        </div>
+        <button class="bg-green-50 text-green-700 w-full py-2 rounded-xl text-sm font-bold hover:bg-green-100 transition flex items-center justify-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> Call</button>
+    </div>
+    {% empty %}
+    <div class="bg-white p-4 rounded-3xl border border-slate-100 shadow-sm text-center">
+        <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="droplet" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-bold text-slate-900">Ramesh Kumar</h3>
+        <p class="text-xs font-medium text-primary mb-2">Plumber</p>
+        <div class="flex items-center justify-center gap-1 text-yellow-400 mb-2">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <span class="text-slate-700 text-xs font-bold ml-1">5.0</span>
+        </div>
+        <p class="text-[10px] text-slate-500 mb-4">Verified by 12 residents in Skyline Towers</p>
+        <button class="bg-green-50 text-green-700 w-full py-2 rounded-xl text-sm font-bold hover:bg-green-100 transition flex items-center justify-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> Call</button>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="clock" class="text-orange-500"></i> Need It Now</h2>
+    <button class="bg-slate-900 text-white px-4 py-2 rounded-full text-sm font-bold shadow-md">Request Help</button>
+</div>
+<div class="grid gap-4">
+    {% for need in needs %}
+    <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm relative">
+        <span class="absolute top-5 right-5 bg-orange-100 text-orange-700 text-[10px] font-bold px-2 py-1 rounded">URGENT</span>
+        <h3 class="font-bold text-lg pr-16">{{ need.title }}</h3>
+        <p class="text-sm text-slate-600 mt-2">{{ need.description }}</p>
+        <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-50">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-500 text-xs">{{ need.author.username|make_list|first|upper }}</div>
+                <span class="text-xs font-medium text-slate-500">{{ need.author.username }} • {{ need.created_at|timesince }} ago</span>
+            </div>
+            <button class="bg-orange-500 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm hover:bg-orange-600 transition">I can help</button>
+        </div>
+    </div>
+    {% empty %}
+    <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm relative">
+        <span class="absolute top-5 right-5 bg-orange-100 text-orange-700 text-[10px] font-bold px-2 py-1 rounded">URGENT</span>
+        <h3 class="font-bold text-lg pr-16">Drill machine for 2 hours</h3>
+        <p class="text-sm text-slate-600 mt-2">Putting up some shelves, just need a drill machine quickly. Can pick up and drop back!</p>
+        <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-50">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-500 text-xs">R</div>
+                <span class="text-xs font-medium text-slate-500">Rahul • 15 mins ago • 200m away</span>
+            </div>
+            <button class="bg-orange-500 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-sm hover:bg-orange-600 transition">I can help</button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

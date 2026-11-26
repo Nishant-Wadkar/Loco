@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="radio" class="text-red-500"></i> Nearby Right Now</h2>
+    <button class="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-md hover:bg-red-600">Post Alert</button>
+</div>
+<div class="space-y-4">
+    {% for alert in alerts %}
+    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex gap-4">
+        <div class="bg-red-50 text-red-500 p-3 rounded-full h-12 w-12 flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle"></i>
+        </div>
+        <div>
+            <h3 class="font-bold text-slate-900">{{ alert.title }}</h3>
+            <p class="text-sm text-slate-600 mt-1">{{ alert.description }}</p>
+            <div class="flex items-center gap-3 mt-3 text-xs text-slate-500 font-medium">
+                <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> {{ alert.location }}</span>
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> {{ alert.created_at|timesince }} ago</span>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="bg-white p-4 rounded-2xl border border-red-100 shadow-sm flex gap-4 relative overflow-hidden">
+        <div class="absolute top-4 left-4 w-2 h-2 bg-red-500 rounded-full animate-ping"></div>
+        <div class="absolute top-4 left-4 w-2 h-2 bg-red-500 rounded-full"></div>
+        <div class="ml-8">
+            <h3 class="font-bold text-slate-900">Traffic Jam at Linking Road</h3>
+            <p class="text-sm text-slate-600 mt-1">Avoid taking the SV road intersection, heavy checking going on.</p>
+            <div class="flex items-center gap-3 mt-3 text-xs text-slate-500 font-medium">
+                <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> Bandra West</span>
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 5 mins ago</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

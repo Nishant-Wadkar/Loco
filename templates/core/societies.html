@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-extrabold text-slate-900">Societies</h2>
+    <button class="bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-bold shadow-sm">Create</button>
+</div>
+<div class="grid gap-4">
+    <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm flex gap-4 items-center cursor-pointer hover:shadow-md transition">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-inner shrink-0">
+            <i data-lucide="building-2" class="w-8 h-8"></i>
+        </div>
+        <div class="flex-1">
+            <h3 class="font-bold text-lg text-slate-900">Nirmal Nagar Residents</h3>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Bandra West • 240 members</p>
+        </div>
+        <button class="bg-slate-100 text-slate-700 px-4 py-2 rounded-full text-sm font-bold hover:bg-slate-200">Join</button>
+    </div>
+    
+    <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm flex gap-4 items-center cursor-pointer hover:shadow-md transition">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white shadow-inner shrink-0">
+            <i data-lucide="trees" class="w-8 h-8"></i>
+        </div>
+        <div class="flex-1">
+            <h3 class="font-bold text-lg text-slate-900">Green Valley Society</h3>
+            <p class="text-xs font-medium text-slate-500 mt-0.5">Andheri East • 120 members</p>
+        </div>
+        <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-bold shadow-sm hover:bg-rose-600">Joined</button>
+    </div>
+</div>
+{% endblock %}
